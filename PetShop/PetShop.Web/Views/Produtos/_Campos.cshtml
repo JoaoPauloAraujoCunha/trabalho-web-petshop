@@ -1,0 +1,6 @@
+@model ProdutoForm
+
+<div class="field"><label asp-for="Nome"></label><input asp-for="Nome" maxlength="120" placeholder="Ex.: Ração para cães 10 kg" /><span asp-validation-for="Nome"></span></div>
+<div class="form-grid"><div class="field"><label asp-for="Preco"></label><input asp-for="Preco" type="text" inputmode="decimal" asp-format="{0:0.00}" placeholder="89,90" /><small>Use vírgula para os centavos.</small><span asp-validation-for="Preco"></span></div>
+<div class="field"><label asp-for="Quantidade"></label><input asp-for="Quantidade" type="number" min="0" step="1" /><span asp-validation-for="Quantidade"></span></div></div>
+<div class="field"><label asp-for="CategoriaId"></label><select asp-for="CategoriaId" asp-items="ViewBag.Categorias"><option value="">Selecione uma categoria</option></select><span asp-validation-for="CategoriaId"></span><small>Se necessário, <a asp-controller="Categorias" asp-action="Criar">cadastre uma categoria</a> primeiro.</small></div>

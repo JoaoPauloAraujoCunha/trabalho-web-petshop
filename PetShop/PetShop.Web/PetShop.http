@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:5080
+@categoriaId = 1
+@produtoId = 1
+
+### Listar
+GET {{baseUrl}}/api/produtos
+Accept: application/json
+
+### Criar (cadastre uma categoria antes e ajuste categoriaId)
+POST {{baseUrl}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Ração para cães 10 kg",
+  "preco": 89.90,
+  "quantidade": 15,
+  "categoriaId": {{categoriaId}}
+}
+
+### Consultar (ajuste produtoId após criar)
+GET {{baseUrl}}/api/produtos/{{produtoId}}
+
+### Atualizar
+PUT {{baseUrl}}/api/produtos/{{produtoId}}
+Content-Type: application/json
+
+{
+  "nome": "Ração para cães 10 kg",
+  "preco": 94.90,
+  "quantidade": 20,
+  "categoriaId": {{categoriaId}}
+}
+
+### Regra de negócio: 400
+POST {{baseUrl}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Produto inválido",
+  "preco": -10,
+  "quantidade": 1,
+  "categoriaId": {{categoriaId}}
+}
+
+### Excluir
+DELETE {{baseUrl}}/api/produtos/{{produtoId}}
+
+### Consultar produto excluído: 404
+GET {{baseUrl}}/api/produtos/{{produtoId}}

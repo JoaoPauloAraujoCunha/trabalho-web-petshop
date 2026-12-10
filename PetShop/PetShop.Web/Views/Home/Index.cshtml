@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Início"; }
+<section class="hero">
+    <div><span class="eyebrow">CONTROLE DE ESTOQUE</span><h1>Cuide do seu pet shop.</h1><p>Organize categorias, gerencie produtos e acompanhe as quantidades em estoque.</p></div>
+    <span class="hero-icon" aria-hidden="true">🐕</span>
+</section>
+<section class="stats" aria-label="Resumo do estoque">
+    <article class="stat"><span>Categorias cadastradas</span><strong>@ViewBag.Categorias</strong></article>
+    <article class="stat"><span>Produtos cadastrados</span><strong>@ViewBag.Produtos</strong></article>
+    <article class="stat"><span>Unidades em estoque</span><strong>@ViewBag.Unidades</strong></article>
+</section>
+<h2>Acesso rápido</h2>
+<div class="quick-grid">
+    <article class="panel"><h3>Categorias</h3><p>Cadastre grupos como rações, acessórios e higiene.</p><a class="btn" asp-controller="Categorias" asp-action="Index">Gerenciar categorias</a></article>
+    <article class="panel"><h3>Produtos</h3><p>Consulte preços, quantidades e categorias dos produtos.</p><a class="btn" asp-controller="Produtos" asp-action="Index">Gerenciar produtos</a></article>
+</div>

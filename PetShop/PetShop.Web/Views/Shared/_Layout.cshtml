@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Patas &amp; Companhia</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="nav-wrap">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">🐾</span><span>Patas &amp; Companhia<small>Gestão de pet shop</small></span></a>
+            <nav aria-label="Menu principal">
+                <a asp-controller="Home" asp-action="Index">Início</a>
+                <a asp-controller="Categorias" asp-action="Index">Categorias</a>
+                <a asp-controller="Produtos" asp-action="Index">Produtos</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        @if (TempData["Sucesso"] is string sucesso)
+        { <div class="alert success" role="status">@sucesso</div> }
+        @if (TempData["Erro"] is string erro)
+        { <div class="alert error" role="alert">@erro</div> }
+        @RenderBody()
+    </main>
+    <footer class="container footer">Patas &amp; Companhia · Projeto acadêmico de Desenvolvimento Web</footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: Verificar Pet Shop
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: trabalho_petshop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d trabalho_petshop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore PetShop.sln
+      - run: dotnet tool restore
+      - run: dotnet build PetShop.sln --no-restore
+      - run: dotnet ef migrations has-pending-model-changes --project PetShop.Infrastructure --startup-project PetShop.Web --context PetShopDbContext --no-build
+      - run: dotnet ef database update --project PetShop.Infrastructure --startup-project PetShop.Web --context PetShopDbContext --no-build
+      - name: Testar MVC e API
+        shell: bash
+        run: |
+          set -e
+          dotnet run --project PetShop.Web --no-build > /tmp/petshop.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/petshop.log' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://localhost:5080/ > /dev/null; then break; fi
+            sleep 2
+          done
+          python3 scripts/teste_integracao.py
